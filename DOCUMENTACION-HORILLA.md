@@ -111,7 +111,7 @@ Creado desde `.env.dist` con estos cambios:
 | Paso | Datos cargados |
 |---|---|
 | 1. Sign Up | Maximo Cuti · cuutii@users.noreply.github.com · usuario `admin` · Badge `EMP-001` |
-| 2. Company | **Cuti Tech** · El Calafate, Santa Cruz, Argentina · CP 9410 · Argentina |
+| 2. Company | ~~Cuti Tech~~ → **INNOVA** (renombrada el 24/12/2026) · El Calafate, Santa Cruz, Argentina · CP 9410 · Argentina |
 | 3. Department | `Tecnología`, `Administración` |
 | 4. Job Position | `Desarrollador` (Tecnología), `Administrativo` (Administración) |
 
@@ -176,12 +176,37 @@ Remove-Item horilla.sqlite3
 
 ---
 
-## 9. Próximos pasos pendientes
+## 9. Marca INNOVA aplicada (24/12/2026) ✅
 
+Se personalizó el sistema con la identidad de **INNOVA** (consultora de RRHH):
+
+| Qué | Cómo se hizo |
+|---|---|
+| **Nombre** | Empresa renombrada de "Cuti Tech" → **INNOVA** (conservó empleados, dep. y puestos) |
+| **White Labelling** | `.env` → `WHITE_LABELLING=True` → títulos ahora dicen "INNOVA Dashboard" |
+| **Logo** | Monograma "IN" generado con Pillow (`scripts/apply-brand-innova.py` + `assets/innova-logo.png`) → subido como icono de empresa (`base/company/innova-logo-*.png`) |
+| **Colores** | Tema **"INNOVA Navy Teal"** creado y configurado como default: azul corporativo `#0F3F73` + turquesa `#1BB5A4` |
+| **Asignación** | `CompanyTheme` → empresa INNOVA usa el tema INNOVA |
+
+**Paleta INNOVA:**
+- Primaria (azul): `#0F3F73` (900) → `#f1f7ff` (50), botones `#0b6fd4` (600)
+- Secundaria (turquesa): `#10514d` (900) → `#effcf9` (50), acentos `#1bb5a4` (500)
+
+**Archivos del proceso:**
+- `scripts/apply-brand-innova.py` — script reproducible (renombrar empresa, subir logo, crear tema)
+- `assets/innova-logo.png` — logo fuente
+
+> Pendiente de nivel 2: quedarán textos "Horilla" puntuales (checklist del dashboard, footer de versiones).
+
+---
+
+## 10. Próximos pasos pendientes
+
+- [x] ~~Personalizar marca~~ ✅ hecho (sección 9)
 - [ ] Completar checklist: **Shift, Shift Schedule, Work Type, Mail Server**
-- [ ] Personalizar marca: `WHITE_LABELLING=True` + logo propio
-- [ ] Elegir tema de colores en Settings → Themes
+- [ ] Elegir tema de colores en Settings → Themes (ya está el INNOVA Navy Teal como default)
 - [ ] Cambiar contraseña de `admin`
 - [ ] (Opcional) Cargar datos demo: botón **Load Demo Data** en el login
 - [ ] (Opcional) Traducciones: instalar gettext → `compilemessages`
+- [ ] (Nivel 2) Reemplazar textos restantes "Horilla" por "INNOVA"
 - [ ] Definir el alcance de la personalización (¿qué módulos usa tu caso de uso?)

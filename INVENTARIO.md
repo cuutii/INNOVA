@@ -49,8 +49,12 @@ C:\  (OneDrive — sincronizado con la nube)
 | `INNOVA\DOCUMENTACION-HORILLA.md` | Documentación completa paso a paso | ✅ Sí |
 | `INNOVA\INVENTARIO.md` | Este control de orden | ✅ Sí |
 | `INNOVA\docs\index.html` | Sitio de GitHub Pages | ✅ Sí |
+| `INNOVA\scripts\apply-brand-innova.py` | Script reproducible de la marca INNOVA | ✅ Sí |
+| `INNOVA\assets\innova-logo.png` | Logo fuente INNOVA (monograma "IN") | ✅ Sí |
 | `horilla-hr\.env` | Credenciales y config local | ❌ NO (nunca subir credenciales) |
 | `horilla-hr\horilla.sqlite3` | Base de datos | ❌ NO (datos locales) |
+| `horilla-hr\innova-logo.png` | Logo usado para subirlo como icono de empresa | ❌ NO |
+| `horilla-hr\media\base\company\innova-logo-*.png` | Icono de empresa subido (lo usa el login) | ❌ NO |
 | `horilla-hr\venv\` | Entorno virtual (~2 GB) | ❌ NO (se regenera con pip) |
 
 ---
