@@ -200,9 +200,38 @@ Se personalizó el sistema con la identidad de **INNOVA** (consultora de RRHH):
 
 ---
 
-## 10. Próximos pasos pendientes
+## 10. Selector de idioma (Español) ✅ (24/12/2026)
+
+Se habilitó el cambio de idioma a **español** en la aplicación:
+
+| Paso | Qué se hizo |
+|---|---|
+| **1. GNU gettext** | Instalado `mlocati.GetText` v1.0 (gettext moderno) vía winget → `msgfmt` en `%LOCALAPPDATA%\Programs\gettext-iconv\bin` |
+| **2. Compilar traducciones** | `manage.py compilemessages` → **1315 archivos `.mo`** compilados (es incluido: `horilla/locale/es/`, `notifications/locale/es/`) |
+| **3. Habilitar idiomas** | `CompanyLanguageSetting` de la empresa INNOVA → `["es", "en"]` (script `scripts/enable-languages.py`) |
+| **4. Seleccionar empresa** | El selector del navbar **solo aparece** si la sesión tiene una empresa concreta seleccionada (no "All companies") → clic en "INNOVA" en el selector de empresas |
+| **5. Cambiar idioma** | Botón **globo terráqueo** (barra superior) → **Español** → toda la UI cambia (Panel, Empleado, Asistencia, Nómina, Reclutamiento…) |
+
+**Notas importantes:**
+- `DefaultLanguageMiddleware` ignora el `Accept-Language` del navegador: solo elige idioma la cookie de `set_language` (o `LANGUAGE_CODE` por defecto = `en-us`).
+- Las traducciones se guardan en cookie, así que el cambio persiste entre sesiones.
+- Textos sin traducir quedan en inglés (p. ej. "CHECKED IN TODAY", "Projekt"); el traductor es la comunidad de Horilla.
+
+**Requisito en otra máquina:** instalar gettext moderno y re-ejecutar:
+```powershell
+winget install --id mlocati.GetText -e
+$env:Path = "$env:LOCALAPPDATA\Programs\gettext-iconv\bin;" + $env:Path
+cd horilla-hr
+.\venv\Scripts\python.exe manage.py compilemessages
+.\venv\Scripts\python.exe ..\INNOVA\scripts\enable-languages.py
+```
+
+---
+
+## 11. Próximos pasos pendientes
 
 - [x] ~~Personalizar marca~~ ✅ hecho (sección 9)
+- [x] ~~Selector de idioma (Español)~~ ✅ hecho (sección 10)
 - [ ] Completar checklist: **Shift, Shift Schedule, Work Type, Mail Server**
 - [ ] Elegir tema de colores en Settings → Themes (ya está el INNOVA Navy Teal como default)
 - [ ] Cambiar contraseña de `admin`

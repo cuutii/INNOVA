@@ -50,6 +50,7 @@ C:\  (OneDrive — sincronizado con la nube)
 | `INNOVA\INVENTARIO.md` | Este control de orden | ✅ Sí |
 | `INNOVA\docs\index.html` | Sitio de GitHub Pages | ✅ Sí |
 | `INNOVA\scripts\apply-brand-innova.py` | Script reproducible de la marca INNOVA | ✅ Sí |
+| `INNOVA\scripts\enable-languages.py` | Habilita español+inglés en la empresa | ✅ Sí |
 | `INNOVA\assets\innova-logo.png` | Logo fuente INNOVA (monograma "IN") | ✅ Sí |
 | `horilla-hr\.env` | Credenciales y config local | ❌ NO (nunca subir credenciales) |
 | `horilla-hr\horilla.sqlite3` | Base de datos | ❌ NO (datos locales) |
