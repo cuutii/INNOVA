@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INNOVA — Sistema de Recursos HumanOS · Documentación</title>
+<style>
+  :root{
+    --primary:#E4573D; --primary-dark:#c9442c; --dark:#1c1c22; --muted:#6b7280;
+    --bg:#faf9f7; --card:#ffffff; --border:#e7e5e1; --code-bg:#14141a; --ok:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(135deg,#1c1c22 0%,#2d2438 60%,#4a2c2a 100%);color:#fff;padding:56px 20px 48px;text-align:center}
+  header h1{font-size:2.6rem;letter-spacing:2px}
+  header h1 span{color:var(--primary)}
+  header p{opacity:.85;margin-top:8px;font-size:1.05rem}
+  .badges{margin-top:18px}
+  .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 12px;margin:4px;font-size:.8rem}
+
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:10;padding:10px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  nav a{display:inline-block;margin:4px 10px;font-size:.88rem;color:var(--dark);font-weight:500}
+  nav a:hover{color:var(--primary);text-decoration:none}
+
+  main{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:24px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+  h2{font-size:1.4rem;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--primary);display:flex;align-items:center;gap:8px}
+  h3{font-size:1.05rem;margin:18px 0 8px;color:var(--primary-dark)}
+  p,li{font-size:.95rem;color:#333}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:4px 0}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+  th{background:var(--primary);color:#fff;text-align:left;padding:9px 12px}
+  td{border:1px solid var(--border);padding:9px 12px;vertical-align:top}
+  tr:nth-child(even) td{background:#fafaf9}
+
+  pre{background:var(--code-bg);color:#e6e6e6;padding:16px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+  code{font-family:"Cascadia Code",Consolas,monospace}
+  p code, li code, td code{background:#f1f0ee;padding:2px 6px;border-radius:5px;font-size:.85em;color:#b03a1e}
+
+  .ok{color:var(--ok);font-weight:700}
+  .warn{background:#fff7ed;border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.92rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}
+  .card{background:#fafaf9;border:1px solid var(--border);border-radius:10px;padding:16px}
+  .card h4{font-size:.95rem;margin-bottom:6px}
+  .card p{font-size:.85rem;color:var(--muted)}
+  .creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+  .cred{background:var(--code-bg);color:#fff;border-radius:10px;padding:14px;text-align:center}
+  .cred .label{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:#9aa}
+  .cred .value{font-size:1.05rem;font-weight:700;margin-top:4px;color:#ffb199}
+  footer{text-align:center;padding:28px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>IN<span>NOVA</span></h1>
+  <p>Consultora de Recursos HumanOS — Documentación del sistema HRMS</p>
+  <div class="badges">
+    <span class="badge">Horilla HR v2.6.4</span>
+    <span class="badge">Python 3.12</span>
+    <span class="badge">Django 5.2</span>
+    <span class="badge">SQLite</span>
+    <span class="badge">GitHub Pages</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#stack">Stack</a>
+  <a href="#instalacion">Instalación</a>
+  <a href="#setup">Setup</a>
+  <a href="#acceso">Acceso</a>
+  <a href="#personalizacion">Personalización</a>
+  <a href="#comandos">Comandos</a>
+  <a href="#problemas">Problemas</a>
+  <a href="#inventario">Inventario</a>
+  <a href="#pendientes">Pendientes</a>
+</nav>
+
+<main>
+
+<section id="inicio">
+  <h2>🏠 ¿Qué es este proyecto?</h2>
+  <p><strong>INNOVA</strong> es la consultora de Recursos HumanOS que usará este sistema: una plataforma
+  open source de gestión de RRHH basada en <a href="https://github.com/horilla/horilla-hr">Horilla HR</a>
+  (1.6k ⭐, LGPL-2.1), instalada y configurada localmente, documentada de punta a punta y con esta
+  página como referencia.</p>
+  <div class="grid">
+    <div class="card"><h4>✅ Instalado</h4><p>Python 3.12, dependencias, migraciones y servidor corriendo.</p></div>
+    <div class="card"><h4>✅ Configurado</h4><p>Empresa, departamentos, puestos y admin creados.</p></div>
+    <div class="card"><h4>✅ Documentado</h4><p>Todo el proceso en DOCUMENTACION-HORILLA.md.</p></div>
+    <div class="card"><h4>✅ Publicado</h4><p>Repo en GitHub con este sitio de Pages.</p></div>
+  </div>
+  <div class="warn"><strong>¿Por qué Horilla?</strong> Se evaluaron 5 repositorios. Frappe/HRMS (9.3k ⭐) quedó descartado
+  por necesitar Docker + MariaDB + Redis; OrangeHRM e IceHRM por ser PHP. Horilla es Django + SQLite: corre
+  nativo en Windows, es fácil de personalizar y está muy activo.</div>
+</section>
+
+<section id="stack">
+  <h2>🧱 Stack tecnológico</h2>
+  <table>
+    <tr><th>Componente</th><th>Tecnología</th><th>Detalles</th></tr>
+    <tr><td>Lenguaje</td><td>Python 3.12.10</td><td>Instalado con winget (Horilla soporta 3.12–3.14)</td></tr>
+    <tr><td>Framework</td><td>Django 5.2</td><td>+ DRF, django-axes (bloqueo de login), auditlog</td></tr>
+    <tr><td>Base de datos</td><td>SQLite</td><td><code>horilla.sqlite3</code> — sin instalar PostgreSQL</td></tr>
+    <tr><td>Frontend</td><td>HTML + Tailwind + HTMX</td><td>Estilos en <code>horilla_theme/static</code></td></tr>
+    <tr><td>NLP / IA</td><td>spacy + en_core_web_sm</td><td>Usado por el módulo de reclutamiento</td></tr>
+    <tr><td>Reportes</td><td>reportlab · xhtml2pdf · PyMuPDF</td><td>Generación de PDF</td></tr>
+    <tr><td>Caché</td><td>Opcional Redis</td><td>Desactivada en local</td></tr>
+  </table>
+</section>
+
+<section id="instalacion">
+  <h2>⚙️ Instalación (pasos ejecutados)</h2>
+  <h3>1. Python</h3>
+  <pre>winget install --id Python.Python.3.12 -e --silent</pre>
+  <h3>2. Clonado y entorno virtual</h3>
+  <pre>git clone --depth 1 https://github.com/horilla/horilla-hr.git
+cd horilla-hr
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install -r requirements.txt</pre>
+  <h3>3. Configuración (.env)</h3>
+  <table>
+    <tr><th>Variable</th><th>Valor</th><th>Motivo</th></tr>
+    <tr><td><code>TIME_ZONE</code></td><td>America/Argentina/Rio_Gallegos</td><td>Zona horaria de Argentina</td></tr>
+    <tr><td><code>DB_ENGINE</code></td><td>sqlite3</td><td>Sin PostgreSQL</td></tr>
+    <tr><td><code>SECRET_KEY</code></td><td>aleatorio</td><td>Generado con Django</td></tr>
+    <tr><td><code>HORILLA_TELEMETRY</code></td><td>0</td><td>Sin telemetría</td></tr>
+    <tr><td><code>DB_INIT_PASSWORD</code></td><td>horilla-local-dev</td><td>Inicialización de BD</td></tr>
+  </table>
+  <h3>4. Base de datos y estáticos</h3>
+  <pre>manage.py migrate                # 334 migraciones ✅
+manage.py collectstatic          # 5.338 archivos ✅
+manage.py compilemessages        # ⚠️ requiere GNU gettext (opcional)</pre>
+</section>
+
+<section id="setup">
+  <h2>🏢 Asistente de setup completado</h2>
+  <table>
+    <tr><th>Paso</th><th>Datos cargados</th></tr>
+    <tr><td>1 · Cuenta admin</td><td>Maximo Cuti · cuutii@users.noreply.github.com · usuario <code>admin</code> · Badge <code>EMP-001</code></td></tr>
+    <tr><td>2 · Empresa</td><td><strong>Cuti Tech</strong> · El Calafate, Santa Cruz, Argentina · CP 9410</td></tr>
+    <tr><td>3 · Departamentos</td><td>Tecnología · Administración</td></tr>
+    <tr><td>4 · Puestos</td><td>Desarrollador (Tecnología) · Administrativo (Administración)</td></tr>
+  </table>
+</section>
+
+<section id="acceso">
+  <h2>🔑 Acceso al sistema</h2>
+  <div class="creds">
+    <div class="cred"><div class="label">URL</div><div class="value">127.0.0.1:8001</div></div>
+    <div class="cred"><div class="label">Usuario</div><div class="value">admin</div></div>
+    <div class="cred"><div class="label">Contraseña</div><div class="value">horilla123</div></div>
+    <div class="cred"><div class="label">Clave BD</div><div class="value">horilla-local-dev</div></div>
+  </div>
+  <div class="warn">⚠️ Credenciales de <strong>desarrollo local</strong>. Cambiar antes de cualquier uso real.
+  El puerto <strong>8000</strong> está ocupado por Docker Desktop y WSL en esta máquina, por eso se usa el <strong>8001</strong>.</div>
+</section>
+
+<section id="personalizacion">
+  <h2>🎨 Mapa de personalización</h2>
+  <table>
+    <tr><th>Qué personalizar</th><th>Dónde</th></tr>
+    <tr><td>Marca blanca (nombre, logo, favicon)</td><td><code>.env → WHITE_LABELLING=True</code> · contexto <code>white_labelling_company</code></td></tr>
+    <tr><td>Temas y colores (13 ya creados)</td><td>App <code>horilla_theme</code> → modelo <code>CompanyTheme</code> · Settings → Themes</td></tr>
+    <tr><td>Logo por defecto</td><td><code>horilla_theme/static/.../img/logo.svg</code></td></tr>
+    <tr><td>CSS global</td><td><code>horilla_theme/static/.../css/global.css</code>, <code>dark.css</code></td></tr>
+    <tr><td>Plantillas / navbar / login</td><td><code>horilla_theme/templates/</code></td></tr>
+    <tr><td>Módulos funcionales</td><td><code>employee</code>, <code>attendance</code>, <code>leave</code>, <code>payroll</code>, <code>recruitment</code>, <code>pms</code>…</td></tr>
+    <tr><td>API REST</td><td>App <code>horilla_api</code> (ver <code>horilla_api/README_API_DOCS.md</code>)</td></tr>
+  </table>
+</section>
+
+<section id="comandos">
+  <h2>💻 Comandos útiles</h2>
+  <pre># Arrancar el servidor
+.\venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+
+# Migraciones (tras actualizar el repo)
+.\venv\Scripts\python.exe manage.py migrate
+
+# Superusuario manual
+.\venv\Scripts\python.exe manage.py createsuperuser
+
+# Consola Django
+.\venv\Scripts\python.exe manage.py shell
+
+# Resetear la BD
+Remove-Item horilla.sqlite3
+.\venv\Scripts\python.exe manage.py migrate
+
+# Tests
+.\venv\Scripts\python.exe manage.py test</pre>
+</section>
+
+<section id="problemas">
+  <h2>🛠️ Problemas conocidos y soluciones</h2>
+  <table>
+    <tr><th>Problema</th><th>Solución</th></tr>
+    <tr><td><code>python</code> abre la Microsoft Store</td><td>Recargar PATH o usar la ruta completa de Python312</td></tr>
+    <tr><td>Puerto 8000 no responde (curl <code>000</code>)</td><td>Docker/WSL lo ocupan → usar <strong>8001</strong></td></tr>
+    <tr><td><code>migrate</code> se corta sin error visible</td><td>Relanzarlo; verificar con <code>showmigrations</code> que no queden <code>[ ]</code></td></tr>
+    <tr><td><code>compilemessages</code>: "Can't find msgfmt"</td><td>Falta GNU gettext. No crítico (solo traducciones)</td></tr>
+    <tr><td>Spacy no descarga el modelo</td><td>Línea 154 de <code>requirements.txt</code> (GitHub releases); falla tras proxies</td></tr>
+    <tr><td>Estáticos duplicados en collectstatic</td><td>Aviso inofensivo; se queda con la primera copia</td></tr>
+  </table>
+</section>
+
+<section id="inventario">
+  <h2>🗂️ Inventario — discos y carpetas</h2>
+  <h3>Discos</h3>
+  <table>
+    <tr><th>Disco</th><th>Usado</th><th>Libre</th><th>Uso en el proyecto</th></tr>
+    <tr><td><strong>C:</strong></td><td>179,4 GB</td><td>296,3 GB</td><td>✅ Sistema + proyecto completo (OneDrive) + Python</td></tr>
+    <tr><td><strong>D:</strong></td><td>25,4 GB</td><td>207,5 GB</td><td>⬜ Sin usar — candidato a backups locales</td></tr>
+    <tr><td><strong>E:</strong></td><td>11,8 GB</td><td>3.714 GB</td><td>⬜ Disco de datos — ideal para backups pesados</td></tr>
+  </table>
+  <h3>Carpetas</h3>
+  <pre>Proyecto predeterminado\
+├── INNOVA\                    ← REPO EN GITHUB (docs + Pages)
+│   ├── README.md
+│   ├── DOCUMENTACION-HORILLA.md
+│   ├── INVENTARIO.md
+│   └── docs\index.html        ← esta página
+└── horilla-hr\                ← código local (NO se sube)
+    ├── .env                   ← credenciales (NO se sube)
+    ├── horilla.sqlite3        ← base de datos (NO se sube)
+    ├── venv\                  ← Python + dependencias
+    └── [apps Django...]       ← employee, payroll, recruitment…</pre>
+  <div class="warn">📜 <strong>Regla de orden:</strong> todo documento nuevo va en <code>INNOVA\</code> ·
+  credenciales solo en <code>.env</code> local · este inventario se actualiza con cada cambio.</div>
+</section>
+
+<section id="pendientes">
+  <h2>📌 Próximos pasos</h2>
+  <ul>
+    <li>Completar el checklist del dashboard: <strong>Shift, Shift Schedule, Work Type, Mail Server</strong></li>
+    <li>Personalizar marca: <code>WHITE_LABELLING=True</code> + logo de INNOVA</li>
+    <li>Elegir tema de colores (Settings → Themes)</li>
+    <li>Cambiar la contraseña de <code>admin</code></li>
+    <li>Opcional: cargar datos demo (botón <em>Load Demo Data</em>) y traducciones (gettext)</li>
+    <li>Definir el alcance de la personalización según los clientes de INNOVA</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>INNOVA</strong> — Documentación generada el 23 de diciembre de 2026 ·
+  Repo: <a href="https://github.com/cuutii/INNOVA">github.com/cuutii/INNOVA</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+# 📋 Documentación — Proyecto Horilla HR (base para RRHH personalizado)
+
+> Documentación de toda la instalación, configuración y personalización realizada.
+> Fecha: 23/12/2026 · Proyecto: **Horilla HR v2.6.4**
+
+---
+
+## 1. ¿Qué es y por qué este proyecto?
+
+**Horilla HR** es un sistema de Recursos Humanos open source (LGPL-2.1, ~1.6k ⭐ en GitHub) que cubre
+todo el ciclo del empleado: empleados, asistencia, vacaciones, nómina, reclutamiento, onboarding,
+performance, proyectos, assets, helpdesk y reportes.
+
+### Comparativa de repos evaluados
+
+| Repo | ⭐ | Stack | Decisión |
+|---|---|---|---|
+| frappe/hrms | 9.3k | Python/Frappe | ❌ Descartado: necesita Docker/WSL + MariaDB + Redis (pesado en Windows) |
+| **horilla/horilla-hr** | 1.6k | Python/Django | ✅ **Elegido**: Django + SQLite, corre nativo en Windows, muy activo |
+| orangehrm/orangehrm | 1.2k | PHP | ❌ Requiere Apache/Nginx + MySQL |
+| gamonoid/icehrm | 744 | PHP/JS | ❌ Mismo motivo |
+| CybroOdoo/OpenHRMS | 170 | Odoo | ❌ Requiere Odoo completo |
+
+---
+
+## 2. Estructura del proyecto
+
+```
+C:\Users\mpsan\OneDrive\Documentos\Proyecto predeterminado\
+├── DOCUMENTACION-HORILLA.md   ← este archivo
+└── horilla-hr\                ← repo clonado (upstream: horilla/horilla-hr)
+    ├── manage.py
+    ├── .env                   ← NUESTRA configuración (no subir a git)
+    ├── horilla.sqlite3        ← base de datos local
+    ├── venv\                  ← entorno virtual Python 3.12
+    ├── horilla\               ← settings del proyecto (settings/base.py)
+    ├── horilla_theme\         ← app de temas/marca/estilos (principal punto de personalización)
+    ├── employee\ attendance\ leave\ payroll\ recruitment\ ...  ← módulos funcionales
+    └── static\ / staticfiles\ ← assets CSS/JS/imágenes
+```
+
+---
+
+## 3. Instalación (pasos ejecutados)
+
+### 3.1 Python
+- Instalado con winget: `winget install --id Python.Python.3.12 -e --silent`
+- Versión: **Python 3.12.10** (Horilla soporta 3.12–3.14; **no** 3.15 por spacy)
+
+### 3.2 Clonado
+```powershell
+git clone --depth 1 https://github.com/horilla/horilla-hr.git
+```
+
+### 3.3 Entorno virtual + dependencias
+```powershell
+cd horilla-hr
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+> Nota: las dependencias incluyen Django 5.2, spacy, pandas, opencv, PyMuPDF, etc.
+> El upgrade de pip ANTES de instalar es obligatorio (si no, intenta compilar desde fuente).
+
+### 3.4 Configuración `.env`
+Creado desde `.env.dist` con estos cambios:
+
+| Variable | Valor | Motivo |
+|---|---|---|
+| `SECRET_KEY` | aleatorio (generado con Django) | Seguridad |
+| `TIME_ZONE` | `America/Argentina/Rio_Gallegos` | Zona horaria de Argentina |
+| `DB_ENGINE` | `django.db.backends.sqlite3` | Sin instalar PostgreSQL |
+| `DB_NAME` | `horilla.sqlite3` | Archivo local |
+| `DATABASE_URL` | comentado | Se usa SQLite en su lugar |
+| `REDIS_URL` | comentado | Redis opcional con runserver/SQLite |
+| `HORILLA_REGISTRATION` | `False` | Salta registro externo |
+| `HORILLA_TELEMETRY` / `HORILLA_VERSION_CHECK` | `0` | Sin telemetría |
+| `DB_INIT_PASSWORD` | `horilla-local-dev` | Contraseña de inicialización de BD |
+
+### 3.5 Base de datos
+```powershell
+.\venv\Scripts\python.exe manage.py migrate          # 334 migraciones ✅
+.\venv\Scripts\python.exe manage.py collectstatic --noinput   # 5.338 archivos ✅
+.\venv\Scripts\python.exe manage.py compilemessages  # ⚠️ falla sin GNU gettext (no crítico)
+```
+
+### 3.6 Servidor
+```powershell
+.\venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+```
+> ⚠️ **El puerto 8000 NO se puede usar**: lo ocupan Docker Desktop y wslrelay en esta máquina.
+> Por eso el servidor corre en el **8001**.
+
+---
+
+## 4. Credenciales y acceso
+
+| Dato | Valor |
+|---|---|
+| URL | **http://127.0.0.1:8001** |
+| Usuario admin | `admin` |
+| Contraseña admin | `horilla123` |
+| Contraseña de inicialización de BD | `horilla-local-dev` |
+
+> ⚠️ Cambiar la contraseña del admin antes de usar esto en producción.
+
+---
+
+## 5. Asistente de setup completado
+
+| Paso | Datos cargados |
+|---|---|
+| 1. Sign Up | Maximo Cuti · cuutii@users.noreply.github.com · usuario `admin` · Badge `EMP-001` |
+| 2. Company | **Cuti Tech** · El Calafate, Santa Cruz, Argentina · CP 9410 · Argentina |
+| 3. Department | `Tecnología`, `Administración` |
+| 4. Job Position | `Desarrollador` (Tecnología), `Administrativo` (Administración) |
+
+Quedaron pendientes en el checklist del dashboard: **Shift (horarios), Shift Schedule, Work Type, Mail Server**.
+
+---
+
+## 6. Puntos de personalización (mapa)
+
+| Qué personalizar | Dónde |
+|---|---|
+| **Marca blanca** (nombre/logo/favicon de la empresa) | `.env` → `WHITE_LABELLING=True` → contexto `base.context_processors.white_labelling_company` (en `horilla/settings/base.py:347,460`) |
+| **Temas y colores** (13 temas ya creados) | App `horilla_theme` → modelo `CompanyTheme` · comando `manage.py create_default_themes` |
+| **Logo por defecto** | `horilla_theme/static/horilla_theme/assets/img/logo.svg` |
+| **CSS / estilos globales** | `horilla_theme/static/horilla_theme/assets/css/` (Tailwind: `global.css`, `dark.css`) · `static/src/scss/` |
+| **JS global** | `horilla_theme/static/horilla_theme/assets/js/global.js`, `tailwind.config.js` |
+| **Plantillas / layout** | `horilla_theme/templates/` (navbar, login, base) |
+| **Módulos funcionales** | Carpetas en la raíz: `employee`, `attendance`, `leave`, `payroll`, `recruitment`, `pms`, `project`, `helpdesk`... |
+| **Zona horaria / formato** | `.env` → `TIME_ZONE` |
+| **Idioma** | Settings Django (`LANGUAGE_CODE`) — requiere `compilemessages` (ver sección 8) |
+| **API REST** | App `horilla_api` (documentación en `horilla_api/README_API_DOCS.md`) |
+
+---
+
+## 7. Comandos útiles
+
+```powershell
+cd "C:\Users\mpsan\OneDrive\Documentos\Proyecto predeterminado\horilla-hr"
+
+# Arrancar el servidor
+.\venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+
+# Migraciones (tras actualizar el repo)
+.\venv\Scripts\python.exe manage.py migrate
+
+# Crear superusuario manual
+.\venv\Scripts\python.exe manage.py createsuperuser
+
+# Consola Django
+.\venv\Scripts\python.exe manage.py shell
+
+# Resetear la BD (borrar y recrear)
+Remove-Item horilla.sqlite3
+.\venv\Scripts\python.exe manage.py migrate
+
+# Tests
+.\venv\Scripts\python.exe manage.py test
+```
+
+---
+
+## 8. Problemas conocidos y soluciones
+
+| Problema | Solución |
+|---|---|
+| `python` abre la Microsoft Store | Usar la ruta completa o recargar PATH: `$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")` |
+| Puerto 8000 no responde (curl `000` / empty reply) | Docker/WSL lo ocupan → usar **8001** |
+| `migrate` se corta sin error visible | Relanzarlo (continúa donde estaba); verificar con `showmigrations` que no queden `[ ]` |
+| `compilemessages`: "Can't find msgfmt" | Falta GNU gettext 0.19+ en Windows. No crítico: solo afecta traducciones. Instalar con `winget install -e --id GNutools.GnuWin32.Make` + gettext, o ignorar |
+| Error de proxy al instalar modelos spacy | El modelo `en_core_web_sm` se baja de GitHub releases; tras un proxy puede fallar la línea 154 de `requirements.txt` |
+| Archivos estáticos duplicados (`pipeline.js`, `candidate.js`) | Aviso inofensivo de collectstatic; se queda con la primera copia |
+
+---
+
+## 9. Próximos pasos pendientes
+
+- [ ] Completar checklist: **Shift, Shift Schedule, Work Type, Mail Server**
+- [ ] Personalizar marca: `WHITE_LABELLING=True` + logo propio
+- [ ] Elegir tema de colores en Settings → Themes
+- [ ] Cambiar contraseña de `admin`
+- [ ] (Opcional) Cargar datos demo: botón **Load Demo Data** en el login
+- [ ] (Opcional) Traducciones: instalar gettext → `compilemessages`
+- [ ] Definir el alcance de la personalización (¿qué módulos usa tu caso de uso?)
