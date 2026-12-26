@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INNOVA — Sistema de Recursos HumanOS · Documentación</title>
+<!-- PWA: permite instalar la app desde el navegador -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F3F73">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root{
     --primary:#E4573D; --primary-dark:#c9442c; --dark:#1c1c22; --muted:#6b7280;
@@ -66,6 +71,10 @@
     <span class="badge">Django 5.2</span>
     <span class="badge">SQLite</span>
     <span class="badge">GitHub Pages</span>
+  </div>
+  <div style="margin-top:22px">
+    <button id="btn-install" style="display:none;background:#0F3F73;color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(15,63,115,.4)">📥 Descargar / Instalar app</button>
+    <p id="install-hint" style="margin-top:10px;font-size:.85rem;opacity:.7;display:none">Se instalará en tu dispositivo como una app</p>
   </div>
 </header>
 
@@ -256,6 +265,49 @@ Remove-Item horilla.sqlite3
   <p><strong>INNOVA</strong> — Documentación generada el 23 de diciembre de 2026 ·
   Repo: <a href="https://github.com/cuutii/INNOVA">github.com/cuutii/INNOVA</a></p>
 </footer>
+
+<!-- PWA: registra el service worker + botón de instalación -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js")
+      .then(() => console.log("INNOVA: service worker activo"))
+      .catch((e) => console.warn("INNOVA: service worker no disponible", e));
+  });
+}
+
+// Botón de instalación PWA
+let deferredPrompt = null;
+const btnInstall = document.getElementById("btn-install");
+const installHint = document.getElementById("install-hint");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (btnInstall) btnInstall.style.display = "inline-block";
+  if (installHint) installHint.style.display = "block";
+});
+
+if (btnInstall) {
+  btnInstall.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    console.log("INNOVA install:", outcome);
+    deferredPrompt = null;
+    btnInstall.style.display = "none";
+    if (installHint) installHint.style.display = "none";
+  });
+}
+
+window.addEventListener("appinstalled", () => {
+  if (btnInstall) btnInstall.style.display = "none";
+  if (installHint) {
+    installHint.textContent = "✅ Instalada correctamente";
+    installHint.style.display = "block";
+  }
+});
+</script>
 
 </body>
 </html>
