@@ -232,10 +232,55 @@ cd horilla-hr
 
 - [x] ~~Personalizar marca~~ ✅ hecho (sección 9)
 - [x] ~~Selector de idioma (Español)~~ ✅ hecho (sección 10)
-- [ ] Completar checklist: **Shift, Shift Schedule, Work Type, Mail Server**
+- [x] ~~Completar checklist: Shift, Shift Schedule, Work Type, Mail Server~~ ✅ hecho (Fase 1)
+- [x] ~~Cultura/Comunicación: anuncios~~ ✅ hecho (Fase 3-4)
+- [x] ~~Asistente IA (Sammy)~~ ✅ hecho (sección 12)
 - [ ] Elegir tema de colores en Settings → Themes (ya está el INNOVA Navy Teal como default)
 - [ ] Cambiar contraseña de `admin`
 - [ ] (Opcional) Cargar datos demo: botón **Load Demo Data** en el login
-- [ ] (Opcional) Traducciones: instalar gettext → `compilemessages`
 - [ ] (Nivel 2) Reemplazar textos restantes "Horilla" por "INNOVA"
-- [ ] Definir el alcance de la personalización (¿qué módulos usa tu caso de uso?)
+
+---
+
+## 12. Fase 5: Asistente IA "Sammy" ✅ (26/12/2026)
+
+### Descripción
+Chat con inteligencia artificial integrado al sistema, al estilo de "Sammy" de Humand.
+Usa **Ollama + Qwen3:8b** corriendo localmente en la PC (sin datos en la nube).
+
+### Archivos creados/modificados
+
+| Archivo | Acción |
+|---|---|
+| `horilla-hr/base/ai_assistant.py` | **Nuevo** — Views (página + API endpoint) |
+| `horilla-hr/base/templates/base/ai_assistant/chat.html` | **Nuevo** — Interfaz del chat |
+| `horilla-hr/base/urls.py` | **Modificado** — Agregadas 2 URLs |
+| `horilla-hr/horilla_theme/templates/horilla_theme/components/sidebar/top_menu.html` | **Modificado** — Enlace "Sammy IA" en sidebar |
+| `horilla-hr/templates/sidebar.html` | **Modificado** — (sidebar alternativo, también tiene enlace) |
+
+### URLs
+- `/ai-assistant/` — Página del chat (requiere login)
+- `/ai-assistant/chat/` — API POST para enviar/recibir mensajes
+
+### Cómo funciona
+1. El empleado hace clic en "🤖 Sammy IA" en el sidebar
+2. Escribe su pregunta (Enter para enviar)
+3. Django envía el mensaje a Ollama (127.0.0.1:11434) con un system prompt
+4. Ollama responde con qwen3:8b (8B params, corre en GPU Radeon RX 580)
+5. La respuesta se muestra en el chat con animación de "escribiendo..."
+
+### System Prompt
+El asistente está configurado con:
+- Nombre: Sammy
+- Idioma: español rioplatense
+- Contexto: turnos, contratos, vacaciones, asistencia de INNOVA
+- Restricción: solo temas de RRHH
+
+### Requisitos
+- **Ollama corriendo**: `ollama serve` (puerto 11434)
+- **Modelo instalado**: `qwen3:8b` (4.9 GB, en D:\ollama_models)
+- **GPU**: Radeon RX 580 (8 GB) vía Vulkan
+
+### Solución de problemas
+- Si Ollama no corre: `Start-Process "C:\Users\mpsan\AppData\Local\Programs\Ollama\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden`
+- Si el chat no responde: verificar que Ollama esté activo con `Invoke-WebRequest http://127.0.0.1:11434/api/tags`
